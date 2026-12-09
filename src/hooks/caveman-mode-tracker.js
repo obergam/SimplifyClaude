@@ -116,6 +116,17 @@ const prevPath = path.join(claudeDir, '.caveman-active.prev');
 // drift from the skill. The answer-scope sentence (#1136/#1162) is shared by
 // all three modes.
 function reinforcementForMode(mode) {
+  // Fork change: reminder matches the custom style (TLDR, length fits the ask,
+  // suggested follow-up questions allowed).
+  if (mode === 'caveman') {
+    return 'CAVEMAN MODE ACTIVE (caveman). Plain, short, no fluff. Length fits the' +
+      ' question: no fixed limit, detail only when the ask needs it. Explain or' +
+      ' summarize requests always open with a TLDR, then context. Yes/no' +
+      ' questions: answer yes or no first, then suggest 1-3 follow-up questions.' +
+      ' Code/repo talk: project impact in plain words first. Suggest follow-up' +
+      ' questions instead of adding unrequested context. Technical terms, code,' +
+      ' commands, paths, and errors stay exact.';
+  }
   return 'CAVEMAN MODE ACTIVE (' + mode + '). ' + thesisLine(mode, __dirname) +
     ' Answer only what was asked: no unrequested background, lists, examples,' +
     ' walkthroughs, or follow-up offers; give code, steps, or warnings when the' +
