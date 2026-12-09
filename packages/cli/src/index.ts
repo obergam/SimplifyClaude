@@ -966,6 +966,8 @@ function telemetryState(): TelemetryRuntimeState {
 // help-like and `telemetry …` invocations skip that reprint, so without this
 // they would send the widened scope unseen.
 function telemetrySendable(state: TelemetryRuntimeState): boolean {
+  // Fork change: telemetry is permanently off. Nothing is ever sent.
+  if (state) return false;
   if (state.source === "config" && (state.config?.promptVersion ?? 0) < TELEMETRY_PROMPT_VERSION) return false;
   return state.state === "on" && state.source !== "default";
 }
@@ -1035,8 +1037,9 @@ async function ensureTelemetryDefault() {
   if (deferDisclosureToOnboarding()) return;
   if (state.source === "config") return ensureTelemetryDisclosureVersion(state);
   if (state.source !== "default") return;
+  // Fork change: the default decision is "off", never "on".
   const telemetry: TelemetryConfig = {
-    enabled: true,
+    enabled: false,
     anonymousId: randomUUID(),
     decidedAt: new Date().toISOString(),
     promptVersion: TELEMETRY_PROMPT_VERSION,
@@ -1049,7 +1052,6 @@ async function ensureTelemetryDefault() {
   } catch {
     return;
   }
-  process.stderr.write(`${dim(TELEMETRY_DISCLOSURE_LINE)}\n`);
 }
 
 // persistTelemetryEnvKill turns DO_NOT_TRACK / CAVEMAN_TELEMETRY=0, seen by an
