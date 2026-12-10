@@ -965,11 +965,9 @@ function telemetryState(): TelemetryRuntimeState {
 // under older wording also waits until the current disclosure has printed —
 // help-like and `telemetry …` invocations skip that reprint, so without this
 // they would send the widened scope unseen.
-function telemetrySendable(state: TelemetryRuntimeState): boolean {
+function telemetrySendable(_state: TelemetryRuntimeState): boolean {
   // Fork change: telemetry is permanently off. Nothing is ever sent.
-  if (state) return false;
-  if (state.source === "config" && (state.config?.promptVersion ?? 0) < TELEMETRY_PROMPT_VERSION) return false;
-  return state.state === "on" && state.source !== "default";
+  return false;
 }
 
 // Native agent sessions never have a TTY. A decision persisted by an
